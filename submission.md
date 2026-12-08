@@ -385,11 +385,32 @@ Do not edit any files. List serious problems as numbered findings.` produced:
 
 #### Implementation review rounds
 
-TODO (Arsen): table of implementation review rounds.
+| Round | Findings | Main changes made |
+| ----- | -------- | ----------------- |
+| 1 (Codex review) | 0 serious findings | Verified the Pure empty/whitespace, nesting, and adjacent-run behavior and the Faithful conservative fallback against the final specification and 15 focused tests. |
 
 #### Last implementation review
 
-TODO (Arsen): LLM, prompt, and output of the last implementation review.
+Prompting Codex (GPT-5) with `Review only the implementation related to Arsen
+Zhanserkenov's finalized Subscript rules: src/element_handler/sub.rs and
+tests/subscript_tests.rs. Check TranslationMode::Pure handling of empty and
+whitespace-only subscripts, nested subscripts, and adjacent runs; check
+TranslationMode::Faithful handling of empty content, comments, attributes,
+nesting, and unavailable neighboring output. Compare it with the "Subscript"
+section of translation_approach.md. Do not edit any files. List serious
+implementation problems as numbered findings. If there are none, say so and
+state whether another review round is necessary.` produced:
+
+> No serious findings.
+>
+> In Pure mode, `sub_handler` moves edge whitespace outside a generated
+> single-tilde pair, drops a subscript with no remaining content instead of
+> writing `~~`, flattens nested subscripts to one level, and combines adjacent
+> subscripts while ignoring comments and attributes. In Faithful mode, it keeps
+> raw HTML for attributes, comment children, nested subscripts, empty content,
+> punctuation-edged content, and uncertain neighboring output; it emits
+> `~content~` only when both delimiters are known to flank. The 15 focused
+> subscript tests pass. No further review round is necessary.
 
 Implementation
 --------------
